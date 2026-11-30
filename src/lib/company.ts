@@ -11,7 +11,7 @@ export const company = {
   whatsapp: "919176642399",
   email: "rvp.tumkur@gmail.com",
   mapUrl: "",
-  enquiryEndpoint: "",
+  enquiryEndpoint: "https://formsubmit.co/ajax/rvp.tumkur@gmail.com",
 };
 export const tx = (language: Language, en: string, kn: string) => language === "en" ? en : kn;
 export const addressText = (language: Language) => tx(language, company.address, "ಸರ್ವೆ ನಂ. 26, ಶೆಡ್ ನಂ. 2, ಪ್ಲಾಟ್ ನಂ. 97-B, ವಸಂತನರಸಾಪುರ ಕೈಗಾರಿಕಾ ಪ್ರದೇಶ, ನಾಗೇನಹಳ್ಳಿ, ಕೋರ ಹೋಬಳಿ, ತುಮಕೂರು ತಾಲ್ಲೂಕು, ತುಮಕೂರು, ಕರ್ನಾಟಕ – 572128");
@@ -23,6 +23,7 @@ export const metadata: Record<string, { en: [string, string]; kn: [string, strin
   products: { en: ["Base Oil & Industrial Fuels — RVP Refinery", "Explore RRBO, furnace oil, light diesel oil and distilled fuel oil. Discuss your application, product specifications, quantity and delivery."], kn: ["ಬೇಸ್ ಆಯಿಲ್ ಮತ್ತು ಕೈಗಾರಿಕಾ ಇಂಧನಗಳು — ಆರ್‌ವಿಪಿ", "RRBO, ಫರ್ನೇಸ್ ಆಯಿಲ್, LDO ಮತ್ತು DFO ಬಗ್ಗೆ ತಿಳಿಯಿರಿ. ಬಳಕೆ, ಉತ್ಪನ್ನದ ವಿಶೇಷಣಗಳು, ಪ್ರಮಾಣ ಮತ್ತು ವಿತರಣೆಯನ್ನು ಚರ್ಚಿಸಿ."] },
   about: { en: ["About RVP Refinery – Tumakuru, Since 2018", "RVP Refinery buys and cleans used oil in Tumakuru, Karnataka. Read our story and learn about our work."], kn: ["ಆರ್‌ವಿಪಿ ರಿಫೈನರಿ ಬಗ್ಗೆ – 2018ರಿಂದ ತುಮಕೂರಿನಲ್ಲಿ", "ನಮ್ಮ ಕಥೆ, ಸ್ವಂತ ಘಟಕ ಮತ್ತು ಬಳಸಿದ ತೈಲದ ಮರುಬಳಕೆಯ ಕೆಲಸದ ಬಗ್ಗೆ ತಿಳಿಯಿರಿ."] },
   contact: { en: ["Contact RVP Refinery – Tumakuru, Karnataka", "Sell used oil or enquire about RRBO, furnace oil, LDO and DFO. Find RVP Refinery’s contact details and discuss your requirement."], kn: ["ಆರ್‌ವಿಪಿ ರಿಫೈನರಿ ಸಂಪರ್ಕ – ತುಮಕೂರು", "ಬಳಸಿದ ತೈಲ ಮಾರಾಟ ಅಥವಾ RRBO, ಫರ್ನೇಸ್ ಆಯಿಲ್, LDO ಮತ್ತು DFO ಖರೀದಿಗಾಗಿ ವಿಚಾರಿಸಿ. ನಮ್ಮ ಸಂಪರ್ಕ ವಿವರಗಳು ಮತ್ತು ವಿಳಾಸವನ್ನು ನೋಡಿ."] },
+  privacy: {en:['Privacy policy | RVP Refinery','How RVP Refinery handles website enquiries, service providers and website measurement.'],kn:['ಗೌಪ್ಯತಾ ನೀತಿ | ಆರ್‌ವಿಪಿ','ಆರ್‌ವಿಪಿ ವಿಚಾರಣೆಗಳು ಮತ್ತು ವೆಬ್‌ಸೈಟ್ ಮಾಹಿತಿಯನ್ನು ಹೇಗೆ ನಿರ್ವಹಿಸುತ್ತದೆ.']},
   blogs: { en: ["Used Oil Guides – RVP Refinery Blog", "Easy guides to storing, selling and reusing used oil, and understanding re-refined base oil."], kn: ["ಬಳಸಿದ ತೈಲದ ಮಾರ್ಗದರ್ಶಿಗಳು – ಆರ್‌ವಿಪಿ ಬ್ಲಾಗ್", "ಬಳಸಿದ ತೈಲದ ಸಂಗ್ರಹಣೆ, ಮಾರಾಟ, ಮರುಬಳಕೆ ಮತ್ತು ಬೇಸ್ ಆಯಿಲ್ ಬಗ್ಗೆ ಸರಳ ಲೇಖನಗಳು."] },
 };
 export function setPageMeta(title: string, description: string) {

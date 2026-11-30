@@ -3,8 +3,8 @@
 The RVP Blog project (`4crwfylc`, public `production` dataset) belongs to the same Sanity login as Rerol, with separate content.
 
 Editor: https://rvprefinery.com/studio/
-English blog: https://rvprefinery.com/#/en/blogs
-Kannada blog: https://rvprefinery.com/#/kn/blogs
+English blog: https://rvprefinery.com/en/blogs
+Kannada blog: https://rvprefinery.com/kn/blogs
 
 ## Publish a post
 
@@ -12,7 +12,7 @@ Kannada blog: https://rvprefinery.com/#/kn/blogs
 2. Create a post. Fill in both English and Kannada titles, select a topic, generate the shared URL slug, and upload a cover with image descriptions in both languages.
 3. In **English & Kannada**, write both introductions, article bodies and key takeaways. Headings create the on-page contents list. Lists, links, quotes, bold/italic text and inline images are supported.
 4. Check the author and publication date. Optionally feature the post or add further reading and localized search descriptions.
-5. Click **Publish**. Visitors see published content when opening, refreshing, or returning focus to the blog. Sanity's CDN may take a short time to refresh. No Vercel rebuild or webhook is required.
+5. Click **Publish**. Visitors see published content when opening, refreshing, or returning focus to the blog. Sanity's CDN may take a short time to refresh. No Vercel rebuild or webhook is required. Public pages are server-rendered, with short CDN caching; old hash links redirect in the browser to clean URLs.
 
 Drafts stay out of the website. Unpublishing removes a post on the next successful content fetch. A published post with a future publication date remains hidden until that date. Both translations are required before publishing. Keep existing slugs unchanged to preserve shared links.
 

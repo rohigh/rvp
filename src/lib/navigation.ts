@@ -16,5 +16,5 @@ export const pageHref = (language: Language, slug: string, section?: string, que
  const params = new URLSearchParams();
  if (section) params.set("section",section);
  for (const [key,value] of Object.entries(query??{})) params.set(key,value);
- return `#/${language}/${slug}${params.size?"?"+params.toString():""}`;
+ return `/${language}/${slug}${params.size?"?"+params.toString():""}`;
 };

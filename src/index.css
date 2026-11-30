@@ -24,3 +24,5 @@ body { margin: 0; background: #F4F7FA; color: #121B26; font-family: var(--font-s
 html[lang="kn"] { line-height: 1.8; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 #main-content:focus { outline: none; }
+
+.no-js [style*="opacity:0"],.no-js [style*="opacity: 0"] {opacity:1!important;transform:none!important;}

@@ -31,8 +31,8 @@ const content = {
 const cards = [
   { image: "/images/refinery-detail-stock.webp", position: "50% 50%", page: "about", frame: "#092243", surface: "#14509E", ink: "#FFFFFF", muted: "#FFFFFF" },
   { image: "/images/refinery-stock-700.webp", position: "60% 60%", page: "about", frame: "#C8D7EA", surface: "#F4F7FA", ink: "#121B26", muted: "#092243" },
-  { image: "/images/clear-dealings-stock.jpg", position: "50% 55%", page: "used-oil-collection", frame: "#121B26", surface: "#092243", ink: "#FFFFFF", muted: "#C8D7EA" },
-  { image: "/images/support-stock.jpg", position: "50% 50%", page: "contact", frame: "#C8D7EA", surface: "#FFFFFF", ink: "#121B26", muted: "#092243" },
+  { image: "/images/clear-dealings-stock.webp", position: "50% 55%", page: "used-oil-collection", frame: "#121B26", surface: "#092243", ink: "#FFFFFF", muted: "#C8D7EA" },
+  { image: "/images/support-stock.webp", position: "50% 50%", page: "contact", frame: "#C8D7EA", surface: "#FFFFFF", ink: "#121B26", muted: "#092243" },
 ] as const;
 
 function RaisedTab({ fill }: { fill: string }) {

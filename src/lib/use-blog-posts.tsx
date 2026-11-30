@@ -1,9 +1,12 @@
-import {useCallback, useEffect, useState} from 'react';
+import {createContext, useContext, useCallback, useEffect, useState} from 'react';
 import {fetchBlogPosts, type BlogPost} from '@/lib/sanity';
 
+const BlogData=createContext<BlogPost[]|null>(null);
+export const BlogDataProvider=BlogData.Provider;
 export function useBlogPosts() {
-  const [posts,setPosts]=useState<BlogPost[]>([]);
-  const [loading,setLoading]=useState(true);
+  const initial=useContext(BlogData);
+  const [posts,setPosts]=useState<BlogPost[]>(initial||[]);
+  const [loading,setLoading]=useState(initial===null);
   const [error,setError]=useState(false);
   const [attempt,setAttempt]=useState(0);
   const retry=useCallback(()=>setAttempt(value=>value+1),[]);
@@ -20,7 +23,7 @@ export function useBlogPosts() {
       catch {if(active&&request===controller)setError(true);}
       finally {if(active&&request===controller){clearTimeout(timer);setLoading(false);}}
     };
-    void load();
+    if(initial===null||attempt>0)void load();
     const onFocus=()=>{void load();};
     window.addEventListener('focus',onFocus);
     return ()=>{active=false;controller?.abort();clearTimeout(timer);window.removeEventListener('focus',onFocus);};

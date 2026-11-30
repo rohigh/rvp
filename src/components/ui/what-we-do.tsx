@@ -61,7 +61,7 @@ const content = {
 } as const;
 
 const services = [
-  { image: "/images/workshop-stock.jpg", icon: Truck, page: "used-oil-collection" },
+  { image: "/images/workshop-stock.webp", icon: Truck, page: "used-oil-collection" },
   { image: "/images/processing-stock.webp", icon: Factory, page: "about" },
   { image: "/images/storage-stock.webp", icon: Droplets, page: "products" },
 ] as const;
