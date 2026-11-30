@@ -7,7 +7,7 @@ const types={'.js':'text/javascript','.css':'text/css','.html':'text/html','.png
 http.createServer(async(req,res)=>{
  try{
   const url=new URL(req.url,'http://127.0.0.1:4173');
-  if(url.pathname==='/'){res.writeHead(301,{Location:'/en/'});return res.end();}
+  if(url.pathname==='/'){res.writeHead(301,{Location:'/en'});return res.end();}
   const target=path.resolve(base,'.'+decodeURIComponent(url.pathname));
   if(!target.startsWith(base+path.sep)){res.writeHead(404);return res.end();}
   if(url.pathname.startsWith('/studio')){const studio=url.pathname.includes('/static/')?target:path.join(base,'studio/index.html');const data=await readFile(studio);res.setHeader('Content-Type',types[path.extname(studio)]||'application/octet-stream');return res.end(data);}

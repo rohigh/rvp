@@ -19,7 +19,7 @@ for(const url of urls){
  const schema=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);assert.ok(schema['@graph'].some(item=>item['@type']==='Organization'));
  if(url.pathname.split('/').filter(Boolean).length>1)assert.ok(schema['@graph'].some(item=>item['@type']==='BreadcrumbList'));
  for(const match of html.matchAll(/<img\b[^>]*>/g)){assert.match(match[0],/\balt=/);const src=match[0].match(/src="([^"]+)"/)?.[1];if(src?.startsWith('/'))await access('public'+src);}
- for(const match of html.matchAll(/href="(\/(?:en|kn)\/[^"?#]*)/g))assert.ok(known.has(match[1]),'Broken internal link '+match[1]);
+ for(const match of html.matchAll(/href="(\/(?:en|kn)(?:\/[^"?#]*)?)/g))assert.ok(known.has(match[1]),'Broken internal link '+match[1]);
 }
 for(const path of ['/en/no-such-page','/en/products/no-such-product','/kn/blogs/no-such-article','/en/about/extra']){const page=await renderPage(path,template);assert.equal(page.status,404,path);assert.ok(page.html.includes('noindex'));assert.equal((page.html.match(/<h1\b/g)||[]).length,1);}
 const robots=await readFile('public/robots.txt','utf8');assert.ok(robots.includes('Sitemap: https://rvprefinery.com/sitemap.xml'));assert.ok(robots.includes('Disallow: /studio'));
