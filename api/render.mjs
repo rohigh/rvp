@@ -1,10 +1,11 @@
 import {readFile} from 'node:fs/promises';
 import {renderPage} from '../server/entry-server.js';
-let template;
+let template,manifest;
 export default async function handler(req,res){
  try{
   template ||= await readFile(new URL('../dist/index.html',import.meta.url),'utf8');
-  const page=await renderPage(req.url,template);
+  manifest ||= JSON.parse(await readFile(new URL('../dist/.vite/manifest.json',import.meta.url),'utf8'));
+  const page=await renderPage(req.url,template,manifest);
   res.statusCode=page.status;res.setHeader('Content-Type',page.type);
   res.setHeader('Cache-Control',page.status===200?'public, s-maxage=15, stale-while-revalidate=30':'no-store');
   res.end(page.html);

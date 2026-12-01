@@ -13,7 +13,10 @@ export default function DottedHoverBackground({ color = "#14509E", spacing = 22 
     let height = 1;
     let points = new Float32Array(0);
     let frame = 0;
-    let visible = true;
+    let visible = false;
+    let needsResize = true;
+    let pointerX = 0;
+    let pointerY = 0;
     let active = false;
     let initialized = false;
     let targetX = 0;
@@ -26,6 +29,14 @@ export default function DottedHoverBackground({ color = "#14509E", spacing = 22 
     const draw = () => {
       frame = 0;
       if (!visible || document.hidden) return;
+      // Read geometry before touching the canvas, once per frame rather than per pointer event.
+      const bounds = host.getBoundingClientRect();
+      if (needsResize) { resize(bounds.width, bounds.height); needsResize = false; }
+      if (active) {
+        targetX = pointerX - bounds.left;
+        targetY = pointerY - bounds.top;
+        if (!initialized) { cursorX = targetX; cursorY = targetY; initialized = true; }
+      }
       const ease = reduce.matches ? 1 : 0.2;
       cursorX += (targetX - cursorX) * ease;
       cursorY += (targetY - cursorY) * ease;
@@ -59,9 +70,9 @@ export default function DottedHoverBackground({ color = "#14509E", spacing = 22 
     };
 
     const requestDraw = () => { if (!frame && visible && !document.hidden) frame = requestAnimationFrame(draw); };
-    const resize = () => {
-      width = Math.max(1, host.clientWidth);
-      height = Math.max(1, host.clientHeight);
+    const resize = (nextWidth: number, nextHeight: number) => {
+      width = Math.max(1, nextWidth);
+      height = Math.max(1, nextHeight);
       const ratio = Math.min(devicePixelRatio || 1, 2);
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(height * ratio);
@@ -80,14 +91,11 @@ export default function DottedHoverBackground({ color = "#14509E", spacing = 22 
           points[index++] = 0.35 + Math.pow(density, 1.5) * spacing * 0.27;
         }
       }
-      requestDraw();
     };
     const move = (event: PointerEvent) => {
       if (event.pointerType === "touch") return;
-      const bounds = host.getBoundingClientRect();
-      targetX = event.clientX - bounds.left;
-      targetY = event.clientY - bounds.top;
-      if (!initialized) { cursorX = targetX; cursorY = targetY; initialized = true; }
+      pointerX = event.clientX;
+      pointerY = event.clientY;
       active = true;
       requestDraw();
     };
@@ -96,12 +104,12 @@ export default function DottedHoverBackground({ color = "#14509E", spacing = 22 
       if (document.hidden) { cancelAnimationFrame(frame); frame = 0; active = false; }
       else requestDraw();
     };
-    const observer = new ResizeObserver(resize);
+    const observer = new ResizeObserver(() => { needsResize = true; requestDraw(); });
     const intersection = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       if (visible) requestDraw();
       else { cancelAnimationFrame(frame); frame = 0; active = false; strength = 0; }
-    });
+    }, { rootMargin: "300px" });
     observer.observe(host);
     intersection.observe(host);
     host.addEventListener("pointermove", move, { passive: true });
@@ -109,7 +117,6 @@ export default function DottedHoverBackground({ color = "#14509E", spacing = 22 
     host.addEventListener("pointercancel", leave);
     document.addEventListener("visibilitychange", visibilityChange);
     reduce.addEventListener("change", requestDraw);
-    resize();
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();

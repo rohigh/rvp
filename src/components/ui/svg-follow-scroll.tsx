@@ -1,9 +1,10 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowDown, Droplets, MessageCircle, Recycle, Truck } from "lucide-react";
 import { LazyMotion, domAnimation, m, useScroll, useTransform } from "motion/react";
 import type { MotionValue } from "motion/react";
+import {measureNearViewport} from "@/lib/measure-near-viewport";
 import { cn } from "@/lib/utils";
 import type { Language } from "@/lib/navigation";
 
@@ -122,30 +123,24 @@ export default function HowItWorks({ language }: { language: Language }) {
   const ref = useRef<HTMLDivElement>(null);
   const [geometry, setGeometry] = useState<ConnectorGeometry>({ width: 1, height: 1, path: "", thresholds: [] });
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     const container = ref.current;
     if (!container) return;
-    let disposed = false;
     const measure = () => {
-      if (disposed) return;
       const bounds = container.getBoundingClientRect();
       const points = Array.from(container.querySelectorAll<HTMLElement>("[data-process-marker]")).map(marker => {
         const box = marker.getBoundingClientRect();
         return { x: box.left - bounds.left + box.width / 2, y: box.top - bounds.top + box.height / 2 };
       });
       const span = points.length > 1 ? points[points.length - 1].y - points[0].y : 1;
-      setGeometry({
+      const next = {
         width: Math.max(1, bounds.width), height: Math.max(1, bounds.height),
         path: connectorPath(points, window.matchMedia("(min-width: 768px)").matches),
         thresholds: points.map(point => (point.y - points[0].y) / span),
-      });
+      };
+      return () => setGeometry(previous => JSON.stringify(previous) === JSON.stringify(next) ? previous : next);
     };
-    const observer = new ResizeObserver(measure);
-    observer.observe(container);
-    container.querySelectorAll("li").forEach(item => observer.observe(item));
-    measure();
-    document.fonts.ready.then(measure);
-    return () => { disposed = true; observer.disconnect(); };
+    return measureNearViewport(container, measure);
   }, [language]);
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 78%", "end end"] });

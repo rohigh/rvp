@@ -1,6 +1,7 @@
 import React from 'react';
 import {renderToString} from 'react-dom/server';
 import {App} from './app';
+import {loadPageContent,pageModulePath} from './lib/page-content';
 import {parseRoute} from './lib/route';
 import {BlogDataProvider} from './lib/use-blog-posts';
 import {fetchBlogPosts,type BlogPost} from './lib/sanity';
@@ -12,7 +13,18 @@ let cached:BlogPost[]|null=null,expires=0;
 async function posts(){if(cached&&Date.now()<expires)return cached;const result=await fetchBlogPosts(AbortSignal.timeout(10000));cached=result;expires=Date.now()+15000;return result;}
 const escape=(s:string)=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 const json=(value:unknown)=>JSON.stringify(value).replaceAll('<','\\u003c').replaceAll('\u2028','\\u2028').replaceAll('\u2029','\\u2029');
-export async function renderPage(input:string,template:string){
+type Manifest=Record<string,{file:string;imports?:string[];css?:string[]}>;
+function pagePreloads(route:ReturnType<typeof parseRoute>,manifest:Manifest){
+ const seen=new Set<string>(),files=new Set<string>(),styles=new Set<string>();
+ function visit(key:string){
+  if(seen.has(key)||!manifest[key])return;
+  seen.add(key);const chunk=manifest[key];
+  files.add(chunk.file);chunk.css?.forEach(file=>styles.add(file));chunk.imports?.forEach(visit);
+ }
+ visit(pageModulePath(route));
+ return [...files].map(file=>`<link rel="modulepreload" crossorigin href="/${escape(file)}"/>`).join('')+[...styles].map(file=>`<link rel="stylesheet" crossorigin href="/${escape(file)}"/>`).join('');
+}
+export async function renderPage(input:string,template:string,manifest:Manifest={}){
  const url=new URL(input,origin),route=parseRoute(input),l=route.language;
  if(url.pathname==='/sitemap.xml'){
   const articles=await posts();
@@ -38,6 +50,7 @@ export async function renderPage(input:string,template:string){
  if(!missing&&crumbs.length>1)graph.push({'@type':'BreadcrumbList',itemListElement:crumbs});
  if(article)graph.push({'@type':'BlogPosting',headline:article[l].title,description,image,datePublished:article.publishedAt,author:{'@type':'Organization',name:article.author},publisher:{'@id':origin+'/#organization'},mainEntityOfPage:canonical,inLanguage:l});
  const head=`<title>${escape(title)}</title><meta name="description" content="${escape(description)}"/>${missing?'<meta name="robots" content="noindex,follow"/>':`<link rel="canonical" href="${canonical}"/>${['en','kn','x-default'].map(lang=>`<link rel="alternate" hreflang="${lang}" href="${origin}/${lang==='x-default'?'en':lang}${slug?"/"+slug:""}"/>`).join('')}`}<meta property="og:type" content="${article?'article':'website'}"/><meta property="og:title" content="${escape(title)}"/><meta property="og:description" content="${escape(description)}"/><meta property="og:url" content="${canonical}"/><meta property="og:site_name" content="RVP Refinery"/><meta property="og:locale" content="${l==='kn'?'kn_IN':'en_IN'}"/><meta property="og:image" content="${escape(image)}"/><meta property="og:image:alt" content="${escape(article?.imageAlt[l]||'RVP Refinery — A new life for used oil')}"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="${escape(title)}"/><meta name="twitter:description" content="${escape(description)}"/><meta name="twitter:image" content="${escape(image)}"/><script type="application/ld+json">${json({'@context':'https://schema.org','@graph':graph})}</script>`;
- const app=renderToString(<BlogDataProvider value={data}><App initialRoute={route}/></BlogDataProvider>);
- return {status:missing?404:200,type:'text/html; charset=utf-8',html:template.replace('lang="en"','lang="'+l+'"').replace('<!--page-head-->',head).replace('<div id="root"></div>','<div id="root">'+app+'</div><script id="rvp-page-data" type="application/json">'+json(data)+'</script>')};
+ const content=await loadPageContent(route);
+ const app=renderToString(<BlogDataProvider value={data}><App route={route} content={content}/></BlogDataProvider>);
+ return {status:missing?404:200,type:'text/html; charset=utf-8',html:template.replace('lang="en"','lang="'+l+'"').replace('<!--page-head-->',head+pagePreloads(route,manifest)).replace('<div id="root"></div>','<div id="root">'+app+'</div><script id="rvp-page-data" type="application/json">'+json(data)+'</script>')};
 }

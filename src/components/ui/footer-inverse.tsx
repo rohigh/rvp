@@ -1,6 +1,7 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { AnimatePresence, LazyMotion, MotionConfig, domAnimation, m, useReducedMotion } from "motion/react";
 import { pageHref, pages, type Language } from "@/lib/navigation";
+import {measureNearViewport} from "@/lib/measure-near-viewport";
 import { cn } from "@/lib/utils";
 import { company } from "@/lib/company";
 import { products, productPath } from "@/lib/products";
@@ -59,29 +60,25 @@ function FooterLines({ text, delay = 0.75 }: { text: string; delay?: number }) {
   const [lines, setLines] = useState<string[]>([]);
   const words = text.match(/\S+\s*/gu) ?? [text];
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     const element = container.current;
     const measurement = measureText.current;
     if (!element || !measurement) return;
-    let active = true;
     function measure() {
-      if (!active || !measurement) return;
+      if (!measurement) return;
       const next: string[] = [];
       let top = -Infinity;
       for (const word of Array.from(measurement.children) as HTMLElement[]) {
-        if (Math.abs(word.offsetTop - top) > 2) {
+        const wordTop=word.offsetTop;
+        if (Math.abs(wordTop - top) > 2) {
           next.push(word.textContent ?? "");
-          top = word.offsetTop;
+          top = wordTop;
         } else next[next.length - 1] += word.textContent ?? "";
       }
       const trimmed = next.map(line => line.trimEnd());
-      setLines(previous => previous.join("\n") === trimmed.join("\n") ? previous : trimmed);
+      return () => setLines(previous => previous.join("\n") === trimmed.join("\n") ? previous : trimmed);
     }
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(element);
-    document.fonts.ready.then(measure);
-    return () => { active = false; observer.disconnect(); };
+    return measureNearViewport(element, measure);
   }, [text]);
 
   return (

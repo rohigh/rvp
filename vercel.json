@@ -6,7 +6,7 @@
   "installCommand": "npm ci",
   "functions": {
     "api/render.mjs": {
-      "includeFiles": "{server/**,dist/index.html}",
+      "includeFiles": "{server/**,dist/index.html,dist/.vite/manifest.json}",
       "maxDuration": 30
     }
   },
