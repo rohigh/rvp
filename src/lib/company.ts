@@ -11,7 +11,8 @@ export const company = {
   whatsapp: "919176642399",
   email: "rvp.tumkur@gmail.com",
   mapUrl: "",
-  enquiryEndpoint: "https://formsubmit.co/ajax/rvp.tumkur@gmail.com",
+  enquiryEndpoint: "https://script.google.com/macros/s/AKfycbxdAZuzaHLvP73HcGjxAuUgT4I5tbD5_5F_8gyXu4Vocr2ans-5iVmdB8PN0_4o3beUjQ/exec",
+  enquiryEmail: "rerolrefinery@gmail.com",
 };
 export const tx = (language: Language, en: string, kn: string) => language === "en" ? en : kn;
 export const addressText = (language: Language) => tx(language, company.address, "ಸರ್ವೆ ನಂ. 26, ಶೆಡ್ ನಂ. 2, ಪ್ಲಾಟ್ ನಂ. 97-B, ವಸಂತನರಸಾಪುರ ಕೈಗಾರಿಕಾ ಪ್ರದೇಶ, ನಾಗೇನಹಳ್ಳಿ, ಕೋರ ಹೋಬಳಿ, ತುಮಕೂರು ತಾಲ್ಲೂಕು, ತುಮಕೂರು, ಕರ್ನಾಟಕ – 572128");

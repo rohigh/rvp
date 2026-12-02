@@ -23,8 +23,8 @@ Reusable prompt: [WEBSITE-LAUNCH-PROMPT.md](WEBSITE-LAUNCH-PROMPT.md)
 | 16 | Internal links | Clean crawlable bilingual links, language switches, product links, guide contents and related guides. All rendered internal destinations checked. |
 | 17 | Google Analytics | GTM-W9N2MVZ4 installed with data layer initialized first and noscript iframe. Its published container already contains G-5ZWPWXLM4H; no second GA4 loader added. No form personal data is pushed to Analytics. Advertising storage, ad user data, ad personalization and Google signals are denied/disabled by default. Studio uses its own HTML and has no marketing tag. |
 | 18 | Search Console | Ownership verified under rerolrefinery@gmail.com using the permanent HTML tag. Sitemap submitted successfully and resubmitted after validating public HTTP 200/XML with 34 URLs. Google currently reports “Couldn’t fetch”; successful Google processing/indexing is not claimed. This external fetch status remains open. |
-| 19 | Privacy policy | English and Kannada pages linked sitewide and at form review. Covers hosting, Sanity, Google measurement, FormSubmit, enquiry data and photos. |
-| 20 | Working contact form | FormSubmit connected to rvp.tumkur@gmail.com, with validation, review, upload limits, honeypot, timeout and success-response checking. Activation request returned “This form needs Activation”; user chose to activate later. Inbox delivery is pending that activation. Email/WhatsApp alternatives remain available. |
+| 19 | Privacy policy | English and Kannada pages linked sitewide and at form review. Covers hosting, Sanity, Google measurement, private Google Sheets enquiry storage, email and photos. |
+| 20 | Working contact form | Google Apps Script saves enquiries to a private Google Sheet owned by rerolrefinery@gmail.com and emails that inbox. Validation, review, photo limits, honeypot, timeout, formula escaping and retry references are retained. Storage, duplicate retry and email receipt including a PNG attachment verified on 2 December 2026. |
 
 ## Validation
 
@@ -32,8 +32,8 @@ Reusable prompt: [WEBSITE-LAUNCH-PROMPT.md](WEBSITE-LAUNCH-PROMPT.md)
 - `node scripts/check-launch.mjs`: 34 routes, metadata, canonicals, language alternates, schema, assets, internal destinations, sitemap/robots and real 404s.
 - Browser: contact validation and review, no hydration errors; mobile homepage; Kannada guide language/canonical and no horizontal overflow.
 - Production: English/Kannada SSR, canonical URLs, homepage aliases, real 404, robots, valid sitemap XML and old hash-link migration checked successfully. Search Console ownership verified; Google sitemap processing remains unresolved as above.
-- FormSubmit: one clearly marked activation/delivery test, no customer data. Provider requested email activation; successful inbox delivery is not claimed.
+- Google forms delivery: clearly marked contact and pickup tests recorded in the private sheet; notifications arrived in rerolrefinery@gmail.com, including the test image. Duplicate reference returned success without adding a row or sending another email.
 
 ## Maintenance
 
-Public blog content and sitemap read Sanity with short caching; new published articles do not need a Vercel rebuild. Keep the verification meta tag. Check the live sitemap after changing page/product routes. Keep GA4 managed in the supplied GTM container to prevent duplicate page views. After activating FormSubmit, run a clearly marked submission and confirm receipt in the RVP inbox before marking step 20 complete. Do not send visitor names, phones, emails, messages or photos to Analytics.
+Public blog content and sitemap read Sanity with short caching; new published articles do not need a Vercel rebuild. Keep the verification meta tag. Check the live sitemap after changing page/product routes. Keep GA4 managed in the supplied GTM container to prevent duplicate page views. Monitor the private enquiry sheet’s Email status column. A Pending row is saved but its notification needs a retry; do not delete or reorder the header fields. Google MailApp consumer-account email quotas apply. Do not send visitor names, phones, emails, messages or photos to Analytics.
