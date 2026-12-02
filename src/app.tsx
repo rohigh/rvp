@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 
 import FooterInverse from "@/components/ui/footer-inverse";
+import MobileContactButtons from "@/components/site/mobile-contact-buttons";
 import Navbar from "@/components/ui/navbar-02";
 import { findProductBySlug } from "@/lib/products";
 import { metadata, setPageMeta, tx } from "@/lib/company";
@@ -32,5 +33,5 @@ export function App({route,content}:{route:Route;content:React.ReactNode}){
   observer.observe(main,{childList:true,subtree:true});
   return()=>observer.disconnect();
  },[route.currentPage,route.articleSlug,route.productSlug,route.selectedProduct,route.section,route.language]);
- return <><Navbar {...route}/><main id="main-content" tabIndex={-1}><React.Fragment key={route.currentPage+"/"+(route.articleSlug||route.productSlug||"")}>{content}</React.Fragment></main><FooterInverse {...route}/><div className="bg-brand text-white text-center py-4"><a href={`/${route.language}/privacy`}>{tx(route.language,"Privacy policy","ಗೌಪ್ಯತಾ ನೀತಿ")}</a></div></>;
+ return <><Navbar {...route}/><main id="main-content" tabIndex={-1}><React.Fragment key={route.currentPage+"/"+(route.articleSlug||route.productSlug||"")}>{content}</React.Fragment></main><FooterInverse {...route}/><div className="bg-brand text-white text-center py-4"><a href={`/${route.language}/privacy`}>{tx(route.language,"Privacy policy","ಗೌಪ್ಯತಾ ನೀತಿ")}</a></div><MobileContactButtons language={route.language}/></>;
 }
