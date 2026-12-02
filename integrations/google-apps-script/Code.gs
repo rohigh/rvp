@@ -75,4 +75,3 @@ function doPost(event) {
     return response({success:false,stored});
   } finally { if (lock && lock.hasLock()) lock.releaseLock(); }
 }
-
